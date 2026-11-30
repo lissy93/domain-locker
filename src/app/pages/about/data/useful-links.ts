@@ -87,6 +87,12 @@ export const domainTools: WebTool[] = [
     icon: 'https://icon.horse/icon/expireddomains.net',
     description: 'List of all domains that have expired today',
   },
+  {
+    title: 'PendingDelete.net',
+    link: 'https://pendingdelete.net/',
+    icon: 'https://icon.horse/icon/pendingdelete.net',
+    description: 'Domains in pending delete and dropping today, with registry-checked drop times',
+  },
 ];
 
 export const openSourceUtils = [
