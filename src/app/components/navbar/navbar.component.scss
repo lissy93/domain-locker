@@ -21,3 +21,7 @@
   position: absolute;
   min-width: 10rem;
 }
+
+::ng-deep .p-menubar .p-submenu-list {
+  z-index: 1000;
+}
