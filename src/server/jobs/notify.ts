@@ -4,6 +4,8 @@ import Logger from '../utils/logger';
 
 const log = new Logger('notify');
 
+const EMAIL_TIMEOUT_MS = 30_000;
+
 export interface DomainNotification {
   domainId: string;
   domainName: string;
@@ -86,6 +88,7 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ from: sender, to: [to], subject, text: body }),
+      signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`Provider responded ${response.status}`);
     return true;

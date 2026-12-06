@@ -2,6 +2,8 @@ import Logger, { errorMessage } from './logger';
 
 const log = new Logger('discord');
 
+const TIMEOUT_MS = 30_000;
+
 /** Send a message to the configured Discord webhook */
 export async function sendDiscordNotification(
   message: string,
@@ -18,6 +20,7 @@ export async function sendDiscordNotification(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: `**${title}**\n${message}` }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {
       throw new Error(`Failed with status ${res.status}`);
