@@ -3,6 +3,8 @@ import Logger, { errorMessage } from './logger';
 
 const log = new Logger('webhook');
 
+const TIMEOUT_MS = 30_000;
+
 /** Token wins over explicit credentials, which win over any embedded in the base URL */
 function resolveAuthHeader(urlAuth: string | null): string | null {
   const token = process.env['NOTIFY_WEBHOOK_TOKEN']?.trim();
@@ -45,7 +47,12 @@ export async function sendWebhookNotification(
   try {
     const { url, auth } = resolveTarget(base, topic);
     if (auth) headers['Authorization'] = auth;
-    const res = await fetch(url, { method: 'POST', headers, body: message });
+    const res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: message,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
     if (!res.ok) {
       throw new Error(`Failed with status ${res.status}`);
     }
