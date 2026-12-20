@@ -28,9 +28,9 @@ export function linksRepo(db: Kysely<Database>) {
   }
 
   /**
-   * Narrows domain names to the ids the user owns. Takes the executor so
-   * callers inside a transaction never wait on a second connection, which
-   * would deadlock SQLite.
+   * Narrows domain names, in any case, to the ids the user owns. Takes the
+   * executor so callers inside a transaction never wait on a second
+   * connection, which would deadlock SQLite.
    */
   async function ownedDomainIds(
     executor: Kysely<Database> | Transaction<Database>,
@@ -38,13 +38,15 @@ export function linksRepo(db: Kysely<Database>) {
     userId: string,
   ): Promise<string[]> {
     if (!names.length) return [];
+    const wanted = new Set(names.map((name) => name.toLowerCase()));
     const rows = await executor
       .selectFrom('domains')
       .where('user_id', '=', userId)
-      .where('domain_name', 'in', names)
-      .select('id')
+      .select(['id', 'domain_name'])
       .execute();
-    return rows.map((row) => row.id);
+    return rows
+      .filter((row) => wanted.has(row.domain_name.toLowerCase()))
+      .map((row) => row.id);
   }
 
   return {
@@ -139,8 +141,11 @@ export function linksRepo(db: Kysely<Database>) {
       linkIds: string[],
       link: LinkInput,
       userId = currentUserId(),
-    ): Promise<void> {
-      await db.transaction().execute(async (trx) => {
+    ): Promise<number> {
+      return db.transaction().execute(async (trx) => {
+        const domainIds = await ownedDomainIds(trx, link.domains, userId);
+        if (!domainIds.length) return 0;
+
         if (linkIds.length) {
           await trx
             .deleteFrom('domain_links')
@@ -157,9 +162,6 @@ export function linksRepo(db: Kysely<Database>) {
             .execute();
         }
 
-        const domainIds = await ownedDomainIds(trx, link.domains, userId);
-        if (!domainIds.length) return;
-
         await trx
           .insertInto('domain_links')
           .values(
@@ -171,6 +173,7 @@ export function linksRepo(db: Kysely<Database>) {
             })),
           )
           .execute();
+        return domainIds.length;
       });
     },
 

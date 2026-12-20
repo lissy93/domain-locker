@@ -23,7 +23,6 @@ export class LinkQueries {
   constructor(
     private supabase: SupabaseClient,
     private handleError: (error: unknown) => Observable<never>,
-    private listDomainNames: () => Observable<string[]>,
   ) {}
 
   async updateLinks(domainId: string, links: Link[]): Promise<void> {
@@ -177,26 +176,15 @@ export class LinkQueries {
     domains?: string[];
   }): Observable<void> {
     const { link_name, link_url, link_description, domains } = linkData;
+    const chosen = new Set((domains || []).map((domain) => domain.toLowerCase()));
 
-    return this.listDomainNames().pipe(
-      switchMap((availableDomains) => {
-        // Filter valid domains that exist in the database
-        const validDomains = (domains || []).filter((domain) =>
-          availableDomains.includes(domain),
-        );
-
-        // Fetch the domain IDs for the valid domains
-        return from(
-          this.supabase
-            .from('domains')
-            .select('id, domain_name')
-            .in('domain_name', validDomains),
-        ).pipe(
-          map(({ data, error }) => {
-            if (error) throw error;
-            return data?.map((domain) => domain.id) || [];
-          }),
-        );
+    return from(this.supabase.from('domains').select('id, domain_name')).pipe(
+      // IDs of the chosen domains, matched by name in any case
+      map(({ data, error }) => {
+        if (error) throw error;
+        return (data || [])
+          .filter((domain) => chosen.has(domain.domain_name.toLowerCase()))
+          .map((domain) => domain.id);
       }),
       switchMap((domainIds: string[]) => {
         if (domainIds.length === 0) {
@@ -222,110 +210,10 @@ export class LinkQueries {
     );
   }
 
-  updateLinkInDomains(linkData: ModifiedLink): Observable<void> {
-    const { link_ids, link_name, link_url, link_description, domains } = linkData;
-
-    return this.listDomainNames().pipe(
-      switchMap((availableDomains) => {
-        // Ensure only valid domains are considered
-        const validDomains = (domains || []).filter((domain) =>
-          availableDomains.includes(domain),
-        );
-
-        // Fetch the domain IDs for the valid domains
-        return from(
-          this.supabase
-            .from('domains')
-            .select('id, domain_name')
-            .in('domain_name', validDomains),
-        ).pipe(
-          map(({ data, error }) => {
-            if (error) throw error;
-            return (
-              data?.map((domain) => ({
-                domainId: domain.id,
-                domainName: domain.domain_name,
-              })) || []
-            );
-          }),
-        );
-      }),
-      switchMap(async (domainData) => {
-        if (!link_ids) return;
-        const { data: existingLinks, error } = await this.supabase
-          .from('domain_links')
-          .select('id, domain_id')
-          .in('id', link_ids);
-
-        if (error) throw error;
-
-        const existingDomainIds = existingLinks?.map((link) => link.domain_id) || [];
-
-        const domainsToAdd = domainData.filter(
-          (d) => !existingDomainIds.includes(d.domainId),
-        );
-        const domainsToUpdate = domainData.filter((d) =>
-          existingDomainIds.includes(d.domainId),
-        );
-        const domainsToRemove = existingDomainIds.filter(
-          (id) => !domainData.some((d) => d.domainId === id),
-        );
-
-        const tasks: PromiseLike<unknown>[] = [];
-
-        // Add new links
-        if (domainsToAdd.length > 0) {
-          tasks.push(
-            this.supabase
-              .from('domain_links')
-              .insert(
-                domainsToAdd.map((d) => ({
-                  domain_id: d.domainId,
-                  link_name,
-                  link_url,
-                  link_description,
-                })),
-              )
-              .then(({ error }) => {
-                if (error) throw error;
-              }),
-          );
-        }
-
-        // Update existing links
-        for (const domain of domainsToUpdate) {
-          tasks.push(
-            this.supabase
-              .from('domain_links')
-              .update({
-                link_name,
-                link_url,
-                link_description,
-              })
-              .eq('domain_id', domain.domainId)
-              .eq(
-                'id',
-                link_ids.find((id) => existingLinks.some((link) => link.id === id)),
-              ),
-          );
-        }
-
-        // Remove links for unchecked domains
-        if (domainsToRemove.length > 0) {
-          tasks.push(
-            this.supabase
-              .from('domain_links')
-              .delete()
-              .in('domain_id', domainsToRemove)
-              .then(({ error }) => {
-                if (error) throw error;
-              }),
-          );
-        }
-        await Promise.all(tasks);
-      }),
-      map(() => void 0),
-      catchError((error) => this.handleError(error)),
+  /** Replaces the given link rows with one per chosen domain */
+  updateLinkInDomains(linkIds: string[], linkData: ModifiedLink): Observable<void> {
+    return this.addLinkToDomains(linkData).pipe(
+      switchMap(() => this.deleteLinks(linkIds)),
     );
   }
 
