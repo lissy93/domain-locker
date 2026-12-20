@@ -273,8 +273,8 @@ export default class LinksIndexPageComponent implements OnInit {
     const ref = this.dialogService.open(LinkDialogComponent, {
       header: link ? 'Edit Link' : 'Add New Link',
       data: { link, isEdit: !!link },
-      width: '50%',
-      height: '36rem',
+      width: '50rem',
+      breakpoints: { '1199px': '75vw', '575px': '90vw' },
     });
 
     ref.onClose.subscribe((result: ModifiedLink | null) => {
