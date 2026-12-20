@@ -23,7 +23,6 @@ export class LinkQueries {
   constructor(
     private supabase: SupabaseClient,
     private handleError: (error: unknown) => Observable<never>,
-    private listDomainNames: () => Observable<string[]>,
   ) {}
 
   async updateLinks(domainId: string, links: Link[]): Promise<void> {
@@ -177,26 +176,15 @@ export class LinkQueries {
     domains?: string[];
   }): Observable<void> {
     const { link_name, link_url, link_description, domains } = linkData;
+    const chosen = new Set((domains || []).map((domain) => domain.toLowerCase()));
 
-    return this.listDomainNames().pipe(
-      switchMap((availableDomains) => {
-        // Filter valid domains that exist in the database
-        const validDomains = (domains || []).filter((domain) =>
-          availableDomains.includes(domain),
-        );
-
-        // Fetch the domain IDs for the valid domains
-        return from(
-          this.supabase
-            .from('domains')
-            .select('id, domain_name')
-            .in('domain_name', validDomains),
-        ).pipe(
-          map(({ data, error }) => {
-            if (error) throw error;
-            return data?.map((domain) => domain.id) || [];
-          }),
-        );
+    return from(this.supabase.from('domains').select('id, domain_name')).pipe(
+      // IDs of the chosen domains, matched by name in any case
+      map(({ data, error }) => {
+        if (error) throw error;
+        return (data || [])
+          .filter((domain) => chosen.has(domain.domain_name.toLowerCase()))
+          .map((domain) => domain.id);
       }),
       switchMap((domainIds: string[]) => {
         if (domainIds.length === 0) {

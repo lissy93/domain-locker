@@ -99,11 +99,7 @@ export default class MainDatabaseService extends DatabaseService {
       {
         property: 'linkQueries',
         cls: LinkQueries,
-        args: [
-          this.supabase.supabase,
-          this.handleError.bind(this),
-          this.listDomainNames.bind(this),
-        ],
+        args: [this.supabase.supabase, this.handleError.bind(this)],
       },
       {
         property: 'notificationQueries',
