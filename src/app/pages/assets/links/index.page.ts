@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { PrimeNgModule } from '~/app/prime-ng.module';
@@ -8,7 +8,7 @@ import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 import { ErrorHandlerService } from '~/app/services/error-handler.service';
 import { LinkDialogComponent } from '~/app/components/misc/edit-link.component';
 import { ContextMenu } from 'primeng/contextmenu';
-import { DialogService } from 'primeng/dynamicdialog';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { SelectButtonChangeEvent } from 'primeng/selectbutton';
 import { DomainLinkComponent } from './domain-link.component';
 
@@ -35,7 +35,7 @@ type CustomSections = Record<string, Record<string, Omit<Link, 'id'>[]>>;
   providers: [DialogService],
   // styleUrl: './tags.scss'
 })
-export default class LinksIndexPageComponent implements OnInit {
+export default class LinksIndexPageComponent implements OnInit, OnDestroy {
   private databaseService = inject(DatabaseService);
   private messageService = inject(MessageService);
   private errorHandlerService = inject(ErrorHandlerService);
@@ -48,6 +48,7 @@ export default class LinksIndexPageComponent implements OnInit {
   fetchedExtraLinks = false;
   customSections: CustomSections = {};
   domains: DbDomain[] = [];
+  private linkDialogRef?: DynamicDialogRef;
 
   displayBy: DisplayBy = 'all-links';
   displayByOptions: { label: string; value: DisplayBy }[] = [
@@ -74,6 +75,10 @@ export default class LinksIndexPageComponent implements OnInit {
       { label: 'Delete Link', icon: 'pi pi-trash', command: () => this.confirmDelete() },
       { label: 'Add New Link', icon: 'pi pi-plus', command: () => this.addNewLink() },
     ];
+  }
+
+  ngOnDestroy() {
+    this.linkDialogRef?.close();
   }
 
   onDisplayByChange(changeTo: SelectButtonChangeEvent) {
@@ -270,14 +275,14 @@ export default class LinksIndexPageComponent implements OnInit {
   }
 
   openLinkDialog(link: ModifiedLink | null = null): void {
-    const ref = this.dialogService.open(LinkDialogComponent, {
+    this.linkDialogRef = this.dialogService.open(LinkDialogComponent, {
       header: link ? 'Edit Link' : 'Add New Link',
       data: { link, isEdit: !!link },
       width: '50rem',
       breakpoints: { '1199px': '75vw', '575px': '90vw' },
     });
 
-    ref.onClose.subscribe((result: ModifiedLink | null) => {
+    this.linkDialogRef.onClose.subscribe((result: ModifiedLink | null) => {
       if (result) {
         if (link && link.id) {
           // Handle edit logic
