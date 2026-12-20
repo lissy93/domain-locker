@@ -39,7 +39,7 @@ export class LinkDialogComponent implements OnInit {
         [Validators.required, Validators.pattern(/^https?:\/\/.+$/)],
       ],
       link_description: [this.link?.link_description || ''],
-      domains: [this.link?.domains || []],
+      domains: [this.link?.domains || [], Validators.required],
     });
   }
 

@@ -37,6 +37,9 @@
       class="w-full"
       styleClass="w-full"
     ></p-multiSelect>
+    @if (linkForm.get('domains')?.invalid && linkForm.get('domains')?.touched) {
+      <small class="p-error"> Select at least one domain. </small>
+    }
   </div>
 </form>
 
