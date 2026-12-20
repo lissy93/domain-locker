@@ -89,7 +89,7 @@
                 [linkUrl]="link.link_url"
                 [linkName]="link.link_name"
                 [linkDescription]="link.link_description"
-                (contextMenu)="onRightClick($event, link)"
+                (contextMenu)="onRightClick($event, link, domain.key)"
               />
             </li>
           }

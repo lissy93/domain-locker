@@ -266,8 +266,8 @@ export default class LinksIndexPageComponent implements OnInit, OnDestroy {
     return await response.json();
   }
 
-  onRightClick(event: MouseEvent, link: ModifiedLink) {
-    this.selectedLink = link;
+  onRightClick(event: MouseEvent, link: ModifiedLink, domainName?: string) {
+    this.selectedLink = domainName ? { ...link, domains: [domainName] } : link;
     if (this.menu) {
       this.menu.show(event);
     }
@@ -284,9 +284,10 @@ export default class LinksIndexPageComponent implements OnInit, OnDestroy {
 
     this.linkDialogRef.onClose.subscribe((result: ModifiedLink | null) => {
       if (result) {
-        if (link && link.id) {
+        const linkIds = link?.id ? [link.id] : link?.link_ids;
+        if (linkIds) {
           // Handle edit logic
-          this.updateLink(link.id, result);
+          this.updateLink(linkIds, result);
         } else {
           // Handle add logic
           this.addLink(result);
@@ -313,25 +314,27 @@ export default class LinksIndexPageComponent implements OnInit, OnDestroy {
     });
   }
 
-  private updateLink(linkId: string, linkData: ModifiedLink): void {
-    this.databaseService.instance.linkQueries.updateLinkInDomains(linkData).subscribe({
-      next: () => {
-        this.loadLinks(); // Reload the links to reflect the updates
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: 'Link updated successfully!',
-        });
-      },
-      error: (error) => {
-        this.errorHandlerService.handleError({
-          error,
-          message: 'Failed to update the link.',
-          showToast: true,
-          location: 'LinksIndexPageComponent.updateLink',
-        });
-      },
-    });
+  private updateLink(linkIds: string[], linkData: ModifiedLink): void {
+    this.databaseService.instance.linkQueries
+      .updateLinkInDomains(linkIds, linkData)
+      .subscribe({
+        next: () => {
+          this.loadLinks(); // Reload the links to reflect the updates
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Success',
+            detail: 'Link updated successfully!',
+          });
+        },
+        error: (error) => {
+          this.errorHandlerService.handleError({
+            error,
+            message: 'Failed to update the link.',
+            showToast: true,
+            location: 'LinksIndexPageComponent.updateLink',
+          });
+        },
+      });
   }
 
   private addLink(linkData: ModifiedLink): void {

@@ -139,8 +139,11 @@ export function linksRepo(db: Kysely<Database>) {
       linkIds: string[],
       link: LinkInput,
       userId = currentUserId(),
-    ): Promise<void> {
-      await db.transaction().execute(async (trx) => {
+    ): Promise<number> {
+      return db.transaction().execute(async (trx) => {
+        const domainIds = await ownedDomainIds(trx, link.domains, userId);
+        if (!domainIds.length) return 0;
+
         if (linkIds.length) {
           await trx
             .deleteFrom('domain_links')
@@ -157,9 +160,6 @@ export function linksRepo(db: Kysely<Database>) {
             .execute();
         }
 
-        const domainIds = await ownedDomainIds(trx, link.domains, userId);
-        if (!domainIds.length) return;
-
         await trx
           .insertInto('domain_links')
           .values(
@@ -171,6 +171,7 @@ export function linksRepo(db: Kysely<Database>) {
             })),
           )
           .execute();
+        return domainIds.length;
       });
     },
 

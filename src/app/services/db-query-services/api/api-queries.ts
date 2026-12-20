@@ -214,10 +214,10 @@ export class ApiLinkQueries {
       .pipe(map(() => undefined));
   }
 
-  updateLinkInDomains(linkData: ModifiedLink): Observable<void> {
+  updateLinkInDomains(linkIds: string[], linkData: ModifiedLink): Observable<void> {
     return this.api
       .put<void>('/v1/links', {
-        link_ids: linkData.link_ids ?? [],
+        link_ids: linkIds,
         link_name: linkData.link_name ?? '',
         link_url: linkData.link_url ?? '',
         link_description: linkData.link_description ?? null,
