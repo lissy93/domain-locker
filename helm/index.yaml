@@ -102,10 +102,10 @@ entries:
           url: https://storage.googleapis.com/as93-screenshots/domain-locker/settings_db.png
       artifacthub.io/security-policy: https://domain-locker.com/about/legal/security
     apiVersion: v2
-    appVersion: 0.3.12
-    created: "2026-12-20T13:46:42.837264386Z"
+    appVersion: 0.3.13
+    created: "2026-12-21T19:17:30.476376946Z"
     description: A Helm chart for deploying Domain Locker
-    digest: 47e03e6dab68877fd84af327052df6be82a5e14019950fa339fdfb55810f2b35
+    digest: 135ed06a7abea0b516f85999c92525b7941bc45a005e3bf8024e8dc95f8f1283
     home: https://domain-locker.com
     icon: https://github.com/Lissy93/domain-locker/blob/main/src/assets/logo.png?raw=true
     maintainers:
@@ -117,6 +117,6 @@ entries:
     - https://github.com/Lissy93/domain-locker
     type: application
     urls:
-    - https://lissy93.github.io/domain-locker/helm/domain-locker-0.3.12.tgz
-    version: 0.3.12
-generated: "2026-12-20T13:46:42.836709087Z"
+    - https://lissy93.github.io/domain-locker/helm/domain-locker-0.3.13.tgz
+    version: 0.3.13
+generated: "2026-12-21T19:17:30.475722665Z"
