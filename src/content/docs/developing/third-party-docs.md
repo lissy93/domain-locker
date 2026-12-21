@@ -44,7 +44,7 @@ To manage these services, you can find the admin portal for each, under **[Advan
 - <img src="https://icon.horse/icon/resend.com" width="16" /> **[Resend](https://resend.com/docs)** - _Email service for developers_
 - <img src="https://icon.horse/icon/grafana.com" width="16" /> **[Loki](https://grafana.com/docs/loki/)** - _Log aggregation system_
 - <img src="https://icon.horse/icon/plausible.io" width="16" /> **[Plausible](https://plausible.io/docs)** - _Privacy-friendly analytics_
-- <img src="https://icon.horse/icon/glitchtip.com" width="16" /> **[GlitchTip](https://glitchtip.com/docs)** - _Open-source error tracking_
+- <img src="https://icon.horse/icon/glitchtip.com" width="16" /> **[GlitchTip](https://glitchtip.com/documentation/)** - _Open-source error tracking_
 - <img src="https://icon.horse/icon/opentelemetry.io" width="16" /> **[OpenTelemetry](https://opentelemetry.io/docs/)** - _Observability framework_
 - <img src="https://icon.horse/icon/formbricks.com" width="16" /> **[Formbricks](https://formbricks.com/docs)** - _Experience management suite_
 
