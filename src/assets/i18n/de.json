@@ -143,10 +143,10 @@
     },
     "ARCHIVED": {
       "TITLE": "Archivierte Domains",
-      "DESCRIPTION": "Domains, die du aufgegeben oder verloren hast. Sie bleiben zu deinen Unterlagen erhalten, werden aber in deiner Domain-Liste ausgeblendet und erzeugen keine Ablauferinnerungen. Um eine Domain wiederherzustellen, klicke sie mit der rechten Maustaste an oder öffne ihre Einstellungen.",
+      "DESCRIPTION": "Domains, die Sie aufgegeben oder verloren haben. Sie bleiben zu Ihren Unterlagen erhalten, werden aber in Ihrer Domain-Liste ausgeblendet und erzeugen keine Ablauferinnerungen. Um eine Domain wiederherzustellen, klicken Sie mit der rechten Maustaste darauf oder öffnen Sie ihre Einstellungen.",
       "EMPTY_TITLE": "Keine archivierten Domains",
-      "EMPTY_TEXT": "Du kannst eine Domain in ihren Einstellungen oder per Rechtsklick in deiner Domain-Liste archivieren.",
-      "BACK_TO_DOMAINS": "Zurück zu deinen Domains",
+      "EMPTY_TEXT": "Sie können eine Domain in ihren Einstellungen oder per Rechtsklick in Ihrer Domain-Liste archivieren.",
+      "BACK_TO_DOMAINS": "Zurück zu Ihren Domains",
       "VIEW_LINK": "Archivierte Domains ({{count}})"
     },
     "DOMAIN_COLLECTION": {
@@ -238,10 +238,10 @@
           "ARCHIVE": "Archivieren",
           "UNARCHIVE": "Wiederherstellen",
           "ARCHIVE_SUCCESS_SUMMARY": "Domain archiviert",
-          "ARCHIVE_SUCCESS_DETAIL": "{{domain}} wurde in deine archivierten Domains verschoben, Überwachung und Aktualisierungen sind pausiert",
+          "ARCHIVE_SUCCESS_DETAIL": "{{domain}} wurde in Ihre archivierten Domains verschoben, Überwachung und Aktualisierungen sind pausiert",
           "ARCHIVE_ERROR": "Domain konnte nicht archiviert werden",
           "UNARCHIVE_SUCCESS_SUMMARY": "Domain wiederhergestellt",
-          "UNARCHIVE_SUCCESS_DETAIL": "{{domain}} ist wieder in deiner Domain-Liste, Überwachung und Aktualisierungen sind aktiv",
+          "UNARCHIVE_SUCCESS_DETAIL": "{{domain}} ist wieder in Ihrer Domain-Liste, Überwachung und Aktualisierungen sind aktiv",
           "UNARCHIVE_ERROR": "Domain konnte nicht wiederhergestellt werden",
           "DELETE_HEADER": "Zerstörerische Aktion",
           "DELETE_MESSAGE": "Sind Sie sicher, dass Sie diese Domain löschen möchten?",
