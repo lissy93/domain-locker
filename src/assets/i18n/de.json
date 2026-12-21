@@ -19,13 +19,13 @@
     "TAGS": "Tags",
     "SECURITY": "Sicherheit"
   },
-  
   "HOME": {
     "FEATURES": "Funktionen",
     "DESCRIPTION": "Domain Locker ist die ultimative All-in-One-Plattform, um Ihr Domain-Portfolio mühelos zu verwalten, zu überwachen und zu optimieren – mit intelligenten Benachrichtigungen, detaillierten Analysen und leistungsstarken Tools, die Sie organisiert, sicher und stets unter Kontrolle halten.",
     "PRICING": "Preise",
     "DEMO_TITLE": "Demo",
     "LOADING_TITLE": "Laden",
+    "DOCS_TITLE": "Dokumentation & Ressourcen",
     "LOADING_DESCRIPTION": "Lade Ihre Domains und berechne Statistiken",
     "SUBHEADINGS": {
       "DASHBOARD": "Dashboard",
@@ -82,7 +82,6 @@
       "TIP": "Tipp: Sie können Sprache, Design und Anzeigeeinstellungen wechseln, indem Sie auf das <i class=\"pi pi-palette text-primary mx-1\"></i> in der oberen rechten Ecke klicken."
     }
   },
-
   "STATS": {
     "BUTTONS": {
       "SHOW_STATS": "Statistiken anzeigen",
@@ -114,9 +113,10 @@
       },
       "MIDDLE": {
         "GITHUB": "GitHub",
-        "MORE_APPS": "Weitere Apps...",
+        "STATUS": "Dienststatus",
         "SUPPORT": "Support",
-        "ATTRIBUTIONS": "Quellenangaben"
+        "ATTRIBUTIONS": "Quellenangaben",
+        "MORE_APPS": "Weitere Apps..."
       },
       "RIGHT": {
         "LICENSE": "Lizenz",
@@ -131,7 +131,6 @@
     "VIEW_ALL_TAGS": "Alle Tags anzeigen",
     "RIGHT_CLICK_INFO": "Rechtsklicken Sie auf einen Tag, um Optionen anzuzeigen."
   },
-
   "DOMAINS": {
     "FILTER_FORM": {
       "FILTER": "Filtern",
@@ -142,8 +141,18 @@
     "BUTTONS": {
       "ADD_DOMAIN": "Domain hinzufügen"
     },
+    "ARCHIVED": {
+      "TITLE": "Archivierte Domains",
+      "DESCRIPTION": "Domains, die du aufgegeben oder verloren hast. Sie bleiben zu deinen Unterlagen erhalten, werden aber in deiner Domain-Liste ausgeblendet und erzeugen keine Ablauferinnerungen. Um eine Domain wiederherzustellen, klicke sie mit der rechten Maustaste an oder öffne ihre Einstellungen.",
+      "EMPTY_TITLE": "Keine archivierten Domains",
+      "EMPTY_TEXT": "Du kannst eine Domain in ihren Einstellungen oder per Rechtsklick in deiner Domain-Liste archivieren.",
+      "BACK_TO_DOMAINS": "Zurück zu deinen Domains",
+      "VIEW_LINK": "Archivierte Domains ({{count}})"
+    },
     "DOMAIN_COLLECTION": {
       "NO_DOMAINS_FOUND": "Keine Domains gefunden",
+      "ARCHIVED": "Archiviert",
+      "ARCHIVED_ON": "Archiviert am {{date}}",
       "NO_DOMAINS_TEXT_1": "Sie haben noch keine Domains in dieser Sammlung. Beginnen Sie mit dem ",
       "ADD_FIRST_DOMAIN": "Hinzufügen Ihrer ersten Domain",
       "VIEWING": "Zeige",
@@ -226,6 +235,14 @@
           "DELETE": "Löschen",
           "COPY_URL": "URL kopieren",
           "VISIT_URL": "URL besuchen",
+          "ARCHIVE": "Archivieren",
+          "UNARCHIVE": "Wiederherstellen",
+          "ARCHIVE_SUCCESS_SUMMARY": "Domain archiviert",
+          "ARCHIVE_SUCCESS_DETAIL": "{{domain}} wurde in deine archivierten Domains verschoben, Überwachung und Aktualisierungen sind pausiert",
+          "ARCHIVE_ERROR": "Domain konnte nicht archiviert werden",
+          "UNARCHIVE_SUCCESS_SUMMARY": "Domain wiederhergestellt",
+          "UNARCHIVE_SUCCESS_DETAIL": "{{domain}} ist wieder in deiner Domain-Liste, Überwachung und Aktualisierungen sind aktiv",
+          "UNARCHIVE_ERROR": "Domain konnte nicht wiederhergestellt werden",
           "DELETE_HEADER": "Zerstörerische Aktion",
           "DELETE_MESSAGE": "Sind Sie sicher, dass Sie diese Domain löschen möchten?",
           "DELETE_SUCCESS_SUMMARY": "Erfolg",
@@ -239,7 +256,6 @@
       }
     }
   },
-
   "ASSETS": {
     "TAG_GRID": {
       "ERROR": "Fehler",
@@ -317,7 +333,6 @@
       }
     }
   },
-
   "DOMAIN_STATS": {
     "EXPIRATION_BAR": {
       "NO_DATA": "Keine Daten verfügbar",
@@ -345,7 +360,6 @@
       "NO_TAGS_FOUND": "Keine Tags gefunden"
     }
   },
-
   "GLOBAL": {
     "COPY": "Kopieren",
     "CANCEL": "Abbrechen",
@@ -360,7 +374,8 @@
       "ERROR_LONG": "Etwas könnte schiefgelaufen sein",
       "BUTTON": {
         "HOME": "Startseite",
-        "RELOAD": "Neu laden"
+        "RELOAD": "Neu laden",
+        "DEBUG": "Debug-Infos"
       }
     }
   }
