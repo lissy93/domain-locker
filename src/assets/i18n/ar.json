@@ -1,0 +1,382 @@
+{
+  "NAV": {
+    "DOMAINS": "النطاقات",
+    "INVENTORY": "المخزون",
+    "VALUATION": "التقييم",
+    "CHANGE_HISTORY": "سجل التغييرات",
+    "CATEGORIES": "الفئات",
+    "ADD_DOMAIN": "إضافة نطاق",
+    "MOVE_DATA": "نقل البيانات",
+    "BULK_IMPORT": "استيراد جماعي",
+    "BULK_EXPORT": "تصدير جماعي",
+    "ASSETS": "الأصول",
+    "STATISTICS": "الإحصائيات",
+    "REGISTRARS": "المسجِّلون",
+    "HOSTS": "المضيفون",
+    "CERTIFICATES": "الشهادات",
+    "IPS": "عناوين IP",
+    "DNS": "DNS",
+    "TAGS": "الوسوم",
+    "SECURITY": "الأمان"
+  },
+  "HOME": {
+    "FEATURES": "الميزات",
+    "DESCRIPTION": "Domain Locker هو المنصة الشاملة المثلى لإدارة محفظة نطاقاتك ومراقبتها وتحسينها بلا عناء، مع تنبيهات ذكية وتحليلات مفصلة وأدوات قوية تبقيك منظمًا وآمنًا ومتحكمًا بكل شيء دائمًا.",
+    "PRICING": "الأسعار",
+    "DEMO_TITLE": "عرض تجريبي",
+    "LOADING_TITLE": "جارٍ التحميل",
+    "DOCS_TITLE": "التوثيق والمصادر",
+    "LOADING_DESCRIPTION": "جارٍ جلب نطاقاتك وحساب الإحصائيات",
+    "SUBHEADINGS": {
+      "DASHBOARD": "لوحة التحكم",
+      "DOMAINS": "النطاقات",
+      "CATEGORIES": "الفئات",
+      "ASSETS": "الأصول"
+    },
+    "UPCOMING_EXPIRATIONS": "عمليات انتهاء الصلاحية القادمة",
+    "DOMAIN_PROVIDERS": "مزوّدو النطاقات",
+    "SECURITY_PROFILE": "الملف الأمني",
+    "HOST_GEOGRAPHY": "التوزيع الجغرافي للمضيفين",
+    "TAGS": "الوسوم",
+    "REGISTRATION_TIMELINE": "الجدول الزمني للتسجيل",
+    "SHOW_MORE_INSIGHTS": "عرض مزيد من التحليلات",
+    "EXPAND_STATS": "توسيع الإحصائيات",
+    "HIDE_STATS": "إخفاء الإحصائيات",
+    "VIEW_ALL_ASSETS": "عرض جميع الأصول",
+    "DEMO": {
+      "LIVE_DEMO_TITLE": "عرض تجريبي مباشر",
+      "LIVE_DEMO_DESC": "تم نشر عرض تجريبي مباشر على",
+      "DEMO_DOMAIN": "demo.domain-locker.com",
+      "CREDENTIALS": "بيانات الدخول",
+      "USERNAME": "اسم المستخدم: demo@domain-locker.com",
+      "PASSWORD": "كلمة المرور: domainlocker",
+      "VISIT_DEMO": "زيارة العرض التجريبي",
+      "VIDEO_DEMO_TITLE": "عرض تجريبي بالفيديو",
+      "VIDEO_DEMO_DESC": "TODO",
+      "WATCH_VIDEO": "مشاهدة الفيديو"
+    },
+    "HERO": {
+      "BRAND": "Domain Locker:",
+      "HEADLINE": "المركز الموحّد لجميع أسماء نطاقاتك",
+      "SUBHEADLINE": "إدارة نطاقات ذكية وبسيطة وآمنة",
+      "FEATURES": {
+        "TRACK_DOMAINS": "تتبّع جميع نطاقاتك لدى مختلف المسجِّلين من لوحة تحكم واحدة بسيطة",
+        "DETAILED_METRICS": "مقاييس مفصلة وتصورات بيانات مباشرة لكل نطاق",
+        "ALERTS": "احصل على تنبيهات بشأن انتهاء صلاحية النطاقات القادمة أو تحديثات الإعدادات",
+        "MONITORING": "مراقبة الأداء والأمان والإعدادات لكل نطاق",
+        "MORE": "والكثير غير ذلك!"
+      },
+      "BUTTON": {
+        "VIEW_GITHUB": "عرض على GitHub",
+        "GET_STARTED": "ابدأ الآن"
+      }
+    },
+    "WELCOME": {
+      "TITLE": "مرحبًا بك في Domain Locker",
+      "DESCRIPTION": "هنا يمكنك تتبّع جميع أسماء نطاقاتك بأمان في مكان واحد. سواء كان لديك نطاق واحد أو ألف نطاق، فنحن نغطي احتياجك، مع تحليلات أمنية وإشعارات بالتغييرات وانتهاء الصلاحية وإحصائيات النطاقات وغير ذلك.",
+      "GET_STARTED_TITLE": "لنبدأ معًا!",
+      "GET_STARTED_DESCRIPTION": "ابدأ بإعداد أول اسم نطاق لك، وكل ما تحتاجه هو الرابط.\nسيمكنك دائمًا تعديله وإضافة المزيد لاحقًا.",
+      "BUTTON": {
+        "GET_STARTED": "ابدأ الآن"
+      },
+      "TIP": "نصيحة: يمكنك تبديل اللغة والسمة ووضع العرض بالنقر على <i class=\"pi pi-palette text-primary mx-1\"></i> في الزاوية العلوية."
+    }
+  },
+  "STATS": {
+    "BUTTONS": {
+      "SHOW_STATS": "عرض الإحصائيات",
+      "HIDE_STATS": "إخفاء الإحصائيات",
+      "SHOW_MORE_INSIGHTS": "عرض مزيد من التحليلات"
+    },
+    "CHARTS": {
+      "DOMAIN_PROVIDERS": "مزوّدو النطاقات",
+      "SECURITY_PROFILE": "الملف الأمني",
+      "HOST_GEOGRAPHY": "التوزيع الجغرافي للمضيفين",
+      "TAGS": "الوسوم",
+      "REGISTRATION_TIMELINE": "الجدول الزمني للتسجيل",
+      "UPCOMING_EXPIRATIONS": "عمليات انتهاء الصلاحية القادمة"
+    }
+  },
+  "FOOTER": {
+    "NAME": "Domain Locker",
+    "DESCRIPTION": "أداة شاملة لإدارة النطاقات",
+    "CTAS": {
+      "SIGN_UP": "إنشاء حساب",
+      "GET_CODE": "احصل على الشيفرة"
+    },
+    "LINKS": {
+      "LEFT": {
+        "FEATURES": "الميزات",
+        "PRICING": "الأسعار",
+        "SELF_HOSTING": "الاستضافة الذاتية",
+        "ALTERNATIVES": "البدائل"
+      },
+      "MIDDLE": {
+        "GITHUB": "GitHub",
+        "STATUS": "حالة الخدمة",
+        "SUPPORT": "الدعم",
+        "ATTRIBUTIONS": "الإسنادات",
+        "MORE_APPS": "مزيد من التطبيقات..."
+      },
+      "RIGHT": {
+        "LICENSE": "الرخصة",
+        "SECURITY": "الأمان",
+        "PRIVACY_POLICY": "سياسة الخصوصية",
+        "TERMS_OF_SERVICE": "شروط الخدمة"
+      }
+    }
+  },
+  "TAGS": {
+    "SUMMARY": "عرض {count} وسمًا -",
+    "VIEW_ALL_TAGS": "عرض جميع الوسوم",
+    "RIGHT_CLICK_INFO": "انقر بزر الفأرة الأيمن على وسم لعرض الخيارات."
+  },
+  "DOMAINS": {
+    "FILTER_FORM": {
+      "FILTER": "تصفية",
+      "FIELDS": "الحقول",
+      "SORT": "ترتيب",
+      "LAYOUT": "التخطيط"
+    },
+    "BUTTONS": {
+      "ADD_DOMAIN": "إضافة نطاق"
+    },
+    "ARCHIVED": {
+      "TITLE": "النطاقات المؤرشفة",
+      "DESCRIPTION": "النطاقات التي تخلّيت عنها أو فقدتها. تُحفظ لسجلاتك، لكنها تُخفى من قائمة نطاقاتك ولا تصلك تذكيرات بانتهاء صلاحيتها. لإلغاء أرشفة نطاق، انقر عليه بزر الفأرة الأيمن أو افتح إعداداته.",
+      "EMPTY_TITLE": "لا توجد نطاقات مؤرشفة",
+      "EMPTY_TEXT": "يمكنك أرشفة نطاق من إعداداته، أو بالنقر عليه بزر الفأرة الأيمن في قائمة نطاقاتك.",
+      "BACK_TO_DOMAINS": "العودة إلى نطاقاتك",
+      "VIEW_LINK": "النطاقات المؤرشفة ({{count}})"
+    },
+    "DOMAIN_COLLECTION": {
+      "NO_DOMAINS_FOUND": "لم يُعثر على نطاقات",
+      "ARCHIVED": "مؤرشف",
+      "ARCHIVED_ON": "أُرشف في {{date}}",
+      "NO_DOMAINS_TEXT_1": "ليس لديك أي نطاقات في هذه المجموعة بعد. ابدأ بـ ",
+      "ADD_FIRST_DOMAIN": "إضافة أول نطاق لك",
+      "VIEWING": "عرض",
+      "OF": "من",
+      "DOMAINS": "نطاقات",
+      "MATCHING_SEARCH": "مطابقة لعبارة البحث",
+      "WITH": "مع",
+      "FIELDS_VISIBLE_IN": "حقول ظاهرة في عرض",
+      "GRID_VIEW": "الشبكة",
+      "LIST_VIEW": "القائمة",
+      "RESET_FILTERS": "إعادة تعيين المرشِّحات",
+      "OR": "أو",
+      "VIEW_ALL": "عرض الكل",
+      "INSTRUCTIONS": "انقر على اسم نطاق لعرض التفاصيل الكاملة وسجل التغييرات،<br>أو انقر على وسم/مسجِّل/مضيف/شهادة لرؤية النطاقات المرتبطة به.<br>اضبط المرشِّحات لإظهار الحقول أو إخفائها أو تغيير التخطيط أو البحث.<br>انقر بزر الفأرة الأيمن على أي نطاق للتعديل أو الحذف أو العرض أو رؤية مزيد من الإجراءات.",
+      "COLUMN": {
+        "DOMAIN_NAME": "النطاق",
+        "REGISTRAR": "المسجِّل",
+        "EXPIRY_DATE": "الانتهاء",
+        "TAGS": "الوسوم",
+        "NOTES": "الملاحظات",
+        "SECURITY_STATUSES": "الحالات الأمنية",
+        "IP_ADDRESSES": "عناوين IP",
+        "RENEWAL_COST": "تكلفة التجديد",
+        "SSL": "SSL",
+        "WHOIS": "WHOIS",
+        "HOST_INFO": "معلومات المضيف",
+        "DNS_RECORDS": "سجلات DNS",
+        "SUB_DOMAINS": "النطاقات الفرعية"
+      },
+      "LIST": {
+        "IPV6": "IPv6",
+        "IPV4": "IPv4",
+        "VALID_UNTIL": "صالحة حتى:",
+        "NS_LABEL": "NS:"
+      },
+      "GRID": {
+        "CLICK_VIEW_REGISTRAR": "انقر لعرض جميع النطاقات المسجَّلة عبر {{registrar}}",
+        "EXPIRES_ON": "تنتهي صلاحيته في {{date}}",
+        "UNKNOWN_EXPIRY": "تاريخ الانتهاء غير معروف",
+        "SUB_DOMAINS": "النطاقات الفرعية",
+        "SECURITY_FEATURES": "ميزات الأمان",
+        "IP_ADDRESSES": "عناوين IP",
+        "COSTINGS": "التكاليف",
+        "PAYMENT_DUE": "يستحق دفع مبلغ {{amount}} في {{date}}",
+        "AUTO_RENEW": "التجديد التلقائي",
+        "AUTO_RENEW_ENABLED": "مفعّل",
+        "AUTO_RENEW_DISABLED": "غير مفعّل",
+        "PROFIT_LOSS": "الربح/الخسارة:",
+        "PURCHASE_PRICE": "سعر الشراء:",
+        "CURRENT_VALUE": "القيمة الحالية",
+        "SSL_CERTIFICATE": "شهادة SSL",
+        "SSL_ISSUER": "الجهة المُصدِرة",
+        "SSL_ISSUER_COUNTRY": "بلد الجهة المُصدِرة",
+        "SSL_SUBJECT": "الموضوع",
+        "SSL_VALID_FROM": "صالحة من",
+        "SSL_VALID_TO": "صالحة إلى",
+        "SSL_KEY_SIZE": "حجم المفتاح",
+        "SSL_SIGNATURE_ALGORITHM": "خوارزمية التوقيع",
+        "SSL_FINGERPRINT": "البصمة",
+        "WHOIS_RECORDS": "سجلات WHOIS",
+        "WHOIS_NAME": "الاسم",
+        "WHOIS_ORGANIZATION": "المنظمة",
+        "WHOIS_ADDRESS": "العنوان",
+        "WHOIS_COUNTRY": "البلد",
+        "HOSTS": "المضيفون",
+        "HOST_ISP": "مزوّد الخدمة",
+        "HOST_ORG": "المنظمة",
+        "HOST_AS_REF": "مرجع AS",
+        "HOST_ADDRESS": "العنوان",
+        "DNS_RECORDS": "سجلات DNS",
+        "DNS_DNSSEC": "DNSSEC",
+        "DNS_NAME_SERVERS": "خوادم الأسماء",
+        "DNS_MX_RECORDS": "سجلات MX",
+        "DNS_TXT_RECORDS": "سجلات TXT",
+        "IPV6": "IPv6",
+        "IPV4": "IPv4",
+        "CONTEXT_MENU": {
+          "VIEW": "عرض",
+          "EDIT": "تعديل",
+          "DELETE": "حذف",
+          "COPY_URL": "نسخ الرابط",
+          "VISIT_URL": "زيارة الرابط",
+          "ARCHIVE": "أرشفة",
+          "UNARCHIVE": "إلغاء الأرشفة",
+          "ARCHIVE_SUCCESS_SUMMARY": "تمت أرشفة النطاق",
+          "ARCHIVE_SUCCESS_DETAIL": "نُقل {{domain}} إلى نطاقاتك المؤرشفة، وتوقفت مراقبته وتحديثاته مؤقتًا",
+          "ARCHIVE_ERROR": "فشلت أرشفة النطاق",
+          "UNARCHIVE_SUCCESS_SUMMARY": "تم إلغاء أرشفة النطاق",
+          "UNARCHIVE_SUCCESS_DETAIL": "عاد {{domain}} إلى قائمة نطاقاتك، وعادت المراقبة والتحديثات",
+          "UNARCHIVE_ERROR": "فشل إلغاء أرشفة النطاق",
+          "DELETE_HEADER": "إجراء لا رجعة فيه",
+          "DELETE_MESSAGE": "هل أنت متأكد أنك تريد حذف هذا النطاق؟",
+          "DELETE_SUCCESS_SUMMARY": "تم بنجاح",
+          "DELETE_SUCCESS_DETAIL": "تم حذف النطاق بنجاح",
+          "DELETE_ERROR_SUMMARY": "خطأ",
+          "DELETE_ERROR_DETAIL": "فشل حذف النطاق",
+          "COPY_SUCCESS_SUMMARY": "تم بنجاح",
+          "COPY_SUCCESS_DETAIL": "تم نسخ رابط النطاق إلى الحافظة",
+          "COPY_ERROR": "فشل نسخ الرابط إلى الحافظة"
+        }
+      }
+    }
+  },
+  "ASSETS": {
+    "TAG_GRID": {
+      "ERROR": "خطأ",
+      "LOAD_ERROR": "فشل تحميل الوسوم مع أعداد النطاقات",
+      "CONTEXT_MENU": {
+        "VIEW_TAG": "عرض الوسم",
+        "EDIT": "تعديل",
+        "MOVE_DOMAINS": "نقل النطاقات",
+        "DELETE_TAG": "حذف الوسم",
+        "ADD_NEW_TAG": "إضافة وسم جديد"
+      },
+      "DELETE_CONFIRM_MESSAGE": "هل أنت متأكد أنك تريد حذف الوسم \"{{tag}}\"؟<br><b class=\"text-red-500\">لا يمكن التراجع عن هذا الإجراء.</b><br><p class=\"text-surface-400 text-sm\">لاحظ أن ذلك لن يؤثر في النطاقات المرتبطة بهذا الوسم،<br>لكنها ستفقد ارتباطها به.</p>",
+      "DELETE_CONFIRM_HEADER": "تأكيد حذف الوسم: {{tag}}",
+      "DELETE_SUCCESS_SUMMARY": "تم بنجاح",
+      "DELETE_SUCCESS_DETAIL": "تم حذف الوسم \"{{tag}}\" بنجاح.",
+      "DELETE_ERROR_DETAIL": "فشل حذف الوسم",
+      "SHOWING_TAGS": "عرض {{count}} وسمًا",
+      "VIEW_ALL_TAGS": "عرض جميع الوسوم",
+      "RIGHT_CLICK_INSTRUCTIONS": "انقر بزر الفأرة الأيمن على وسم لعرض الخيارات",
+      "NO_TAGS_CREATED": "لم يتم إنشاء أي وسوم بعد",
+      "NO_TAGS_INSTRUCTIONS": "أرفق وسمًا بنطاق جديد أو موجود، أو",
+      "CREATE_NEW_TAG": "أنشئ وسمًا جديدًا",
+      "TOOLTIP": {
+        "CONTAINS_DOMAINS": "يحتوي على {{count}} نطاقًا",
+        "NO_DOMAINS": "لا توجد نطاقات مرفقة",
+        "TIP_ADD_DETAILS": "نصيحة: يمكنك إضافة لون وأيقونة ووصف للوسوم",
+        "RIGHT_CLICK_OPTIONS": "انقر بزر الفأرة الأيمن للخيارات"
+      }
+    },
+    "CARDS": {
+      "REGISTRARS": {
+        "SINGLE": "مسجِّل",
+        "PLURAL": "المسجِّلون",
+        "COUNT": "{count} مسجِّلًا"
+      },
+      "IP_ADDRESSES": {
+        "SINGLE": "عنوان IP",
+        "PLURAL": "عناوين IP",
+        "COUNT": "{count} عنوان IP"
+      },
+      "SSL_CERTIFICATES": {
+        "SINGLE": "شهادة SSL",
+        "PLURAL": "شهادات SSL",
+        "COUNT": "{count} شهادة SSL"
+      },
+      "HOSTS": {
+        "SINGLE": "مضيف",
+        "PLURAL": "المضيفون",
+        "COUNT": "{count} مضيفًا"
+      },
+      "DNS_RECORDS": {
+        "SINGLE": "سجل DNS",
+        "PLURAL": "سجلات DNS",
+        "COUNT": "{count} سجل DNS"
+      },
+      "TAGS": {
+        "SINGLE": "وسم",
+        "PLURAL": "الوسوم",
+        "COUNT": "{count} وسمًا"
+      },
+      "SUBDOMAINS": {
+        "SINGLE": "نطاق فرعي",
+        "PLURAL": "النطاقات الفرعية",
+        "COUNT": "{count} نطاقًا فرعيًا"
+      },
+      "LINKS": {
+        "SINGLE": "رابط",
+        "PLURAL": "الروابط",
+        "COUNT": "{count} رابطًا"
+      },
+      "STATUSES": {
+        "SINGLE": "حالة",
+        "PLURAL": "الحالات",
+        "COUNT": "{count} حالة"
+      }
+    }
+  },
+  "DOMAIN_STATS": {
+    "EXPIRATION_BAR": {
+      "NO_DATA": "لا توجد بيانات متاحة",
+      "TIMELINE_SHOW": "عرض الجدول الزمني",
+      "TIMELINE_HIDE": "إخفاء الجدول الزمني",
+      "NEXT_EXPIRING": "النطاق التالي الذي ستنتهي صلاحيته هو",
+      "NO_DOMAINS": "لا توجد نطاقات"
+    },
+    "PROVIDERS": {
+      "REGISTRARS": "المسجِّلون",
+      "SSL_ISSUERS": "مُصدِرو SSL",
+      "HOSTS": "المضيفون",
+      "VIEW_ALL_REGISTRARS": "عرض جميع المسجِّلين",
+      "VIEW_ALL_CERT_PROVIDERS": "عرض جميع مزوّدي الشهادات",
+      "VIEW_ALL_HOSTS": "عرض جميع المضيفين"
+    },
+    "EPP_STATUSES": {
+      "VIEW_ALL_STATUSES": "عرض جميع الحالات"
+    },
+    "HOSTS_MAP": {
+      "VIEW_ALL_HOSTS": "عرض جميع المضيفين"
+    },
+    "TAG_CLOUD": {
+      "VIEW_ALL_TAGS": "عرض جميع الوسوم",
+      "NO_TAGS_FOUND": "لم يُعثر على وسوم"
+    }
+  },
+  "GLOBAL": {
+    "COPY": "نسخ",
+    "CANCEL": "إلغاء",
+    "OK": "حسنًا",
+    "SAVE": "حفظ",
+    "DELETE": "حذف",
+    "CONFIRM": "هل أنت متأكد؟",
+    "LOADING": {
+      "INITIALIZING": "جارٍ التهيئة",
+      "DEFAULT_DESCRIPTION": "نحن نجهّز كل شيء لك.\nلن يستغرق هذا سوى لحظة...",
+      "ERROR_SHORT": "لا ينبغي أن يستغرق الأمر كل هذا الوقت...",
+      "ERROR_LONG": "ربما حدث خطأ ما",
+      "BUTTON": {
+        "HOME": "الرئيسية",
+        "RELOAD": "إعادة التحميل",
+        "DEBUG": "معلومات التصحيح"
+      }
+    }
+  }
+}

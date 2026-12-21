@@ -19,6 +19,7 @@ export class TranslationService {
     { code: 'es', name: 'Español', flag: '🇪🇸' },
     { code: 'fr', name: 'Français', flag: '🇫🇷' },
     { code: 'az', name: 'Azərbaycan', flag: '🇦🇿' },
+    { code: 'ar', name: 'العربية', flag: '🇸🇦' },
   ];
 
   constructor() {
