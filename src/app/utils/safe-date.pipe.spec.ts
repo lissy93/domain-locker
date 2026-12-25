@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SafeDatePipe } from '~/app/utils/safe-date.pipe';
 
 describe('SafeDatePipe', () => {
@@ -26,5 +26,14 @@ describe('SafeDatePipe', () => {
   it('formats a Date instance', () => {
     const result = pipe.transform(new Date('2026-06-01'));
     expect(result).toMatch(/2026/);
+  });
+
+  it('formats date-only values in UTC so the calendar day is kept', () => {
+    const spy = vi.spyOn(Intl, 'DateTimeFormat');
+    for (const value of ['2026-01-15', '2026-01-15T00:00:00.000Z']) {
+      expect(pipe.transform(value)).toBe('Jan 15, 2026');
+      expect(spy).toHaveBeenLastCalledWith('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+    }
+    spy.mockRestore();
   });
 });
