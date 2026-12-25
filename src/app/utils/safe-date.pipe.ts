@@ -14,6 +14,8 @@ export class SafeDatePipe implements PipeTransform {
       return fallback;
     }
     const date = new Date(value);
-    return Intl.DateTimeFormat('en-US', { dateStyle: format }).format(date);
+    // Calendar dates parse as UTC midnight, so format them in UTC to keep the same day
+    const timeZone = /^\d{4}-\d{2}-\d{2}(T00:00:00(\.000)?Z)?$/.test(String(value)) ? 'UTC' : undefined;
+    return Intl.DateTimeFormat('en-US', { dateStyle: format, timeZone }).format(date);
   }
 }
