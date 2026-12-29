@@ -6,7 +6,7 @@ coverImage:
 index: 8
 ---
 
-The self-hosted version of Domain Locker supports basic notifications, sent via webhooks.
+The self-hosted version of Domain Locker supports ntfy, Discord, Apprise and WxPusher.
 These can alert you about upcoming expirations or important changes to your domains.
 
 The managed version's built-in channels (email, WhatsApp, Signal, etc) rely upon non-free 3rd party services, so they're not available when self-hosting. But Apprise (below) can relay notifications to pretty much any service, including those, and ntfy lets you hook into their API and call whichever third-parties you like.
@@ -46,7 +46,17 @@ Create a webhook in your Discord server (Server Settings, Integrations, Webhooks
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/your-id/your-token
 ```
 
-Messages go to every channel you have configured, so ntfy, Discord and Apprise can all be used at the same time.
+Messages go to every channel you have configured.
+
+---
+
+## Personal alerts via WxPusher
+
+For one recipient, set `WXPUSHER_SPT` in the app server's environment to your personal Simple Push Token from WxPusher. Keep it in a secret store and restart the app. Leave it unset to disable this channel.
+
+Use the existing per-domain notification preferences to choose events. For example, enable **Expiring Soon** for a domain. At the next reminder threshold, check for “Domain Locker: domain expiry reminder.” in WxPusher. An accepted request alone does not confirm delivery to your device.
+
+This channel sends a short event category over HTTPS to WxPusher. The domain name, record values and detailed message stay out of the request. Open Domain Locker for the details. If you also route Apprise to the same recipient, you may receive duplicates.
 
 ---
 

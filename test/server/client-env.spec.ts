@@ -18,6 +18,7 @@ const SECRETS = [
   'HEALTHCHECKS_API_KEY',
   'NOTIFY_WEBHOOK_TOKEN',
   'NOTIFY_WEBHOOK_PASSWORD',
+  'WXPUSHER_SPT',
 ];
 
 describe('client env allowlist', () => {
